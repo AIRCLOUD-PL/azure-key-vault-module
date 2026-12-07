@@ -4,7 +4,7 @@
 
 # azure-key-vault-module
 
-**Azure Key Vault Terraform module — parameterised, azurerm 4.x, CI-validated.**
+**Azure Key Vault Terraform module — parameterised, azurerm 5.x, CI-validated.**
 
 [![CI](https://github.com/AIRCLOUD-PL/azure-key-vault-module/actions/workflows/ci.yml/badge.svg)](https://github.com/AIRCLOUD-PL/azure-key-vault-module/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -109,7 +109,7 @@ Pin the module to a release tag:
 
 ```hcl
 module "key_vault" {
-  source = "git::https://github.com/AIRCLOUD-PL/azure-key-vault-module.git?ref=v1.0.0"
+  source = "git::https://github.com/AIRCLOUD-PL/azure-key-vault-module.git?ref=v2.0.0"
 
   # required inputs
   environment         = "..."
@@ -125,7 +125,7 @@ All inputs and outputs are listed in the generated reference below ([Inputs](#in
 
 ```hcl
 module "key_vault" {
-  source = "git::https://github.com/AIRCLOUD-PL/azure-key-vault-module.git?ref=v1.0.0"
+  source = "git::https://github.com/AIRCLOUD-PL/azure-key-vault-module.git?ref=v2.0.0"
 
   resource_group_name = "rg-enterprise-kv"
   location           = "East US"
@@ -160,7 +160,7 @@ module "key_vault" {
 
 ```hcl
 module "key_vault_enterprise" {
-  source = "git::https://github.com/AIRCLOUD-PL/azure-key-vault-module.git?ref=v1.0.0"
+  source = "git::https://github.com/AIRCLOUD-PL/azure-key-vault-module.git?ref=v2.0.0"
 
   resource_group_name = "rg-enterprise-kv"
   location           = "East US"
@@ -317,15 +317,15 @@ For issues and questions:
 ## Requirements
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.5.0 |
-| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | ~> 4.0 |
+| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | ~> 5.0 |
 
 ## Providers
 
 | Name | Version |
-|------|---------|
-| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | 4.81.0 |
+| ---- | ------- |
+| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | 5.16.0 |
 
 ## Modules
 
@@ -334,7 +334,7 @@ No modules.
 ## Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [azurerm_key_vault.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/key_vault) | resource |
 | [azurerm_key_vault_access_policy.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/key_vault_access_policy) | resource |
 | [azurerm_key_vault_certificate.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/key_vault_certificate) | resource |
@@ -371,11 +371,11 @@ No modules.
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_access_policies"></a> [access\_policies](#input\_access\_policies) | List of access policies for the Key Vault | <pre>map(object({<br/>    tenant_id               = string<br/>    object_id               = string<br/>    key_permissions         = list(string)<br/>    secret_permissions      = list(string)<br/>    certificate_permissions = list(string)<br/>    storage_permissions     = list(string)<br/>  }))</pre> | `{}` | no |
 | <a name="input_additional_tags"></a> [additional\_tags](#input\_additional\_tags) | Additional tags to add to resources | `map(string)` | `{}` | no |
 | <a name="input_certificates"></a> [certificates](#input\_certificates) | Map of certificates to create in the Key Vault | <pre>map(object({<br/>    name = string<br/>    issuer_parameters = object({<br/>      name = string<br/>    })<br/>    key_properties = object({<br/>      exportable = bool<br/>      key_size   = number<br/>      key_type   = string<br/>      reuse_key  = bool<br/>    })<br/>    secret_properties = object({<br/>      content_type = string<br/>    })<br/>    x509_certificate_properties = object({<br/>      extended_key_usage = list(string)<br/>      key_usage          = list(string)<br/>      subject            = string<br/>      validity_in_months = number<br/>      subject_alternative_names = object({<br/>        dns_names = list(string)<br/>        emails    = list(string)<br/>        upns      = list(string)<br/>      })<br/>    })<br/>    tags = optional(map(string), {})<br/>  }))</pre> | `{}` | no |
-| <a name="input_contacts"></a> [contacts](#input\_contacts) | List of contacts for certificate management | <pre>list(object({<br/>    email = string<br/>    name  = optional(string)<br/>    phone = optional(string)<br/>  }))</pre> | `[]` | no |
+| <a name="input_contacts"></a> [contacts](#input\_contacts) | DEPRECATED (no-op since azurerm 5.0, see note above): list of contacts for certificate management | <pre>list(object({<br/>    email = string<br/>    name  = optional(string)<br/>    phone = optional(string)<br/>  }))</pre> | `[]` | no |
 | <a name="input_created_by"></a> [created\_by](#input\_created\_by) | Identifier of who created this resource | `string` | `"terraform"` | no |
 | <a name="input_custom_name"></a> [custom\_name](#input\_custom\_name) | Custom name for the Key Vault. If provided, name\_prefix and name\_suffix are ignored | `string` | `""` | no |
 | <a name="input_diagnostic_logs"></a> [diagnostic\_logs](#input\_diagnostic\_logs) | List of diagnostic logs to enable | `list(string)` | <pre>[<br/>  "AuditEvent",<br/>  "AzurePolicyEvaluationDetails"<br/>]</pre> | no |
@@ -423,7 +423,7 @@ No modules.
 ## Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | <a name="output_access_policy_ids"></a> [access\_policy\_ids](#output\_access\_policy\_ids) | Map of access policy keys to policy IDs |
 | <a name="output_certificate_ids"></a> [certificate\_ids](#output\_certificate\_ids) | Map of certificate names to certificate IDs |
 | <a name="output_certificate_thumbprints"></a> [certificate\_thumbprints](#output\_certificate\_thumbprints) | Map of certificate names to certificate thumbprints |

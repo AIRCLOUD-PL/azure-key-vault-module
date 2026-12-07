@@ -273,8 +273,12 @@ variable "certificates" {
 }
 
 # Contacts
+# NOTE: azurerm 5.0 removed the `contact` property from `azurerm_key_vault` with no
+# in-resource replacement (certificate contacts are now managed exclusively via the
+# separate `azurerm_key_vault_certificate_contacts` resource, which this module does
+# not declare). This variable is kept for input compatibility but is currently unused.
 variable "contacts" {
-  description = "List of contacts for certificate management"
+  description = "DEPRECATED (no-op since azurerm 5.0, see note above): list of contacts for certificate management"
   type = list(object({
     email = string
     name  = optional(string)

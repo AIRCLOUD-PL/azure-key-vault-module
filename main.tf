@@ -44,7 +44,7 @@ resource "azurerm_key_vault" "this" {
   enabled_for_deployment          = var.enabled_for_deployment
   enabled_for_disk_encryption     = var.enabled_for_disk_encryption
   enabled_for_template_deployment = var.enabled_for_template_deployment
-  enable_rbac_authorization       = local.rbac_enabled
+  rbac_authorization_enabled      = local.rbac_enabled
   purge_protection_enabled        = var.purge_protection_enabled
   soft_delete_retention_days      = var.soft_delete_retention_days
   public_network_access_enabled   = var.public_network_access_enabled
@@ -56,15 +56,6 @@ resource "azurerm_key_vault" "this" {
       default_action             = network_acls.value.default_action
       ip_rules                   = network_acls.value.ip_rules
       virtual_network_subnet_ids = network_acls.value.virtual_network_subnet_ids
-    }
-  }
-
-  dynamic "contact" {
-    for_each = var.contacts
-    content {
-      email = contact.value.email
-      name  = contact.value.name
-      phone = contact.value.phone
     }
   }
 
@@ -264,11 +255,10 @@ resource "azurerm_monitor_diagnostic_setting" "this" {
     }
   }
 
-  dynamic "metric" {
+  dynamic "enabled_metric" {
     for_each = var.diagnostic_metrics
     content {
-      category = metric.value
-      enabled  = true
+      category = enabled_metric.value
     }
   }
 }
