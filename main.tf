@@ -213,6 +213,25 @@ resource "azurerm_key_vault_certificate" "this" {
   depends_on = [azurerm_key_vault_access_policy.this]
 }
 
+# Certificate Contacts
+# azurerm 5.0 removed the `contact` property from `azurerm_key_vault`; certificate
+# contacts are now managed via the separate `azurerm_key_vault_certificate_contacts`
+# resource (one per vault, with one or more `contact` blocks).
+resource "azurerm_key_vault_certificate_contacts" "this" {
+  count = length(var.contacts) > 0 ? 1 : 0
+
+  key_vault_id = azurerm_key_vault.this.id
+
+  dynamic "contact" {
+    for_each = var.contacts
+    content {
+      email = contact.value.email
+      name  = contact.value.name
+      phone = contact.value.phone
+    }
+  }
+}
+
 # Private Endpoint
 resource "azurerm_private_endpoint" "this" {
   count = var.enable_private_endpoint ? 1 : 0
